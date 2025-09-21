@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login & Registration Modals with Transparent Buttons</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <style>
+  body, html {
+    height: 100%;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+  }
+.video-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -10;
+  pointer-events: none;
+  background: black;
+
+  filter: brightness(1.2) contrast(1.15) saturate(1.2);
+  transition: filter 0.5s ease;
+}
+
+.overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+  z-index: -1;
+}
+
+  body {
+    background: #121212;
+    color: #ddd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    gap: 1rem;
+    flex-wrap: wrap;
+    background-image: linear-gradient(135deg, #2c2c54, #1c1c2e);
+  }
+  /* Buttons container */
+  .buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  /* Transparent Login Modal */
+#loginModal .modal-content {
+  background-color: rgba(20, 30, 58, 0);
+  backdrop-filter: blur(10px);
+  color: #eee;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(102, 16, 242, 0.6);
+  border: 1px solid rgba(102, 16, 242, 0.4);
+}
+#registerModal .modal-content {
+  background-color: rgba(20, 30, 58, 0);
+  backdrop-filter: blur(10px);
+  color: #eee;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(102, 16, 242, 0.6);
+  border: 1px solid rgba(102, 16, 242, 0.4);
+}
+
+  /* TRANSPARENT BUTTONS */
+  .btn-custom {
+    min-width: 160px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    border-radius: 30px;
+    padding: 0.65rem 1.5rem;
+    transition: all 0.3s ease;
+    background: transparent !important;
+    text-transform: uppercase;
+    box-shadow: none;
+  }
+  .btn-custom.btn-primary {
+    border: 2px solid #6610f2;
+    color: #d0c9ff;
+  }
+  .btn-custom.btn-primary:hover {
+    background: rgba(102,16,242,0.1);
+    box-shadow: 0 0 12px #a665f9;
+    color: #fff;
+    border-color: #a665f9;
+  }
+  .btn-custom.btn-success {
+    border: 2px solid #28a745;
+    color: #bfffc9;
+  }
+  .btn-custom.btn-success:hover {
+    background: rgba(40,167,69,0.12);
+    border-color: #71db80;
+    box-shadow: 0 0 12px #71db80;
+    color: #fff;
+  }
+
+  /* Modal background and text customization */
+  .modal-content {
+    background-color: #1f1f3a;
+    color: #eee;
+    border-radius: 15px;
+    box-shadow: 0 0 15px #6610f2;
+  }
+  .form-control {
+    background-color: #2f2f51;
+    border: 1px solid #555;
+    color: #eee;
+  }
+  .form-control:focus {
+    background-color: #3b3b6a;
+    border-color: #6610f2;
+    color: #fff;
+    box-shadow: 0 0 8px #6610f2;
+  }
+  label {
+    font-weight: 600;
+  }
+  .modal-header, .modal-footer {
+    border: none;
+  }
+  .modal-title {
+    color: #d0c9ff;
+    font-weight: 700;
+  }
+  .link-switch {
+    cursor: pointer;
+    color: #9b72ff;
+    text-decoration: underline;
+    font-weight: 600;
+  }
+  .link-switch:hover {
+    color: #d3bfff;
+  }
+  /* Style for "Forgot Password?" link */
+  .forgot-password-link {
+    font-size: 0.9rem;
+    color: #9b72ff;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .forgot-password-link:hover {
+    color: #d3bfff;
+  }
+  /* Make modal dialogs responsive with max-width */
+.modal-dialog {
+  max-width: 400px; /* default max width for laptops/desktops */
+  margin: 1.75rem auto; /* Bootstrap default top-bottom margin */
+  width: 90vw; /* responsive width relative to viewport */
+}
+
+/* Slightly smaller modals on small tablets/smaller screens */
+@media (max-width: 768px) {
+  .modal-dialog {
+    max-width: 90vw;
+  }
+}
+
+/* For very small devices like phones */
+@media (max-width: 480px) {
+  .modal-dialog {
+    max-width: 95vw;
+  }
+  .btn-custom {
+    min-width: 140px; /* slightly smaller buttons */
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+  }
+  /* Make sure text is not cramped */
+  .modal-content {
+    padding: 1rem;
+  }
+}
+
+/* Make sure buttons container wraps on small screens */
+.buttons {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Background video to cover full screen responsively */
+.video-bg {
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+}
+
+/* Ensure overlay covers full viewport */
+.overlay {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  position: fixed;
+}
+
+/* Reduce gap on small screens */
+@media (max-width: 576px) {
+  body {
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+}
+
+  </style>
+</head>
+<body>
+<!-- Background video -->
+<video class="video-bg" autoplay muted loop playsinline>
+  <source src="art.mp4" type="video/mp4" />
+  Your browser does not support the video tag.
+</video>
+<div class="overlay"></div>
+
+<div class="buttons">
+  <!-- Buttons to open modals -->
+  <button type="button" class="btn btn-primary btn-custom" data-bs-toggle="modal" data-bs-target="#loginModal">
+    <i class="bi bi-box-arrow-in-right me-2"></i>Log In
+  </button>
+  <button type="button" class="btn btn-success btn-custom" data-bs-toggle="modal" data-bs-target="#registerModal">
+    <i class="bi bi-person-plus-fill me-2"></i>Register
+  </button>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="loginModalLabel"><i class="bi bi-box-arrow-in-right me-2"></i>Login</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm" novalidate>
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="loginEmail" required autocomplete="username" />
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+          </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label for="loginPassword" class="form-label mb-0">Password</label>
+              <a href="modelpassword.html" class="forgot-password-link" id="forgotPasswordLink" target="_blank" rel="noopener noreferrer">Forgot Password?</a>
+            </div>
+            <input type="password" class="form-control" id="loginPassword" required autocomplete="current-password" />
+            <div class="invalid-feedback">Please enter your password.</div>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Log In</button>
+        </form>
+        <div class="mt-3 text-center">
+          <span>Don't have an account? </span>
+          <span class="link-switch" id="openRegisterFromLogin">Create one</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTRATION MODAL -->
+<div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="registerModalLabel"><i class="bi bi-person-plus-fill me-2"></i>Register</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="registerForm" novalidate>
+          <div class="mb-3">
+            <label for="registerName" class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="registerName" required autocomplete="name" />
+            <div class="invalid-feedback">Please enter your full name.</div>
+          </div>
+          <div class="mb-3">
+            <label for="registerEmail" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="registerEmail" required autocomplete="email" />
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+          </div>
+          <div class="mb-3">
+            <label for="registerPassword" class="form-label">Password</label>
+            <input type="password" class="form-control" id="registerPassword" required minlength="6" autocomplete="new-password" />
+            <div class="invalid-feedback">Password must be at least 6 characters.</div>
+          </div>
+          <div class="mb-3">
+            <label for="confirmPassword" class="form-label">Confirm Password</label>
+            <input type="password" class="form-control" id="confirmPassword" required minlength="6" autocomplete="new-password" />
+            <div class="invalid-feedback" id="confirmPasswordFeedback">Please confirm your password.</div>
+          </div>
+          <button type="submit" class="btn btn-success w-100">Sign Up</button>
+        </form>
+        <div class="mt-3 text-center">
+          <span>Already have an account? </span>
+          <span class="link-switch" id="openLoginFromRegister">Log in here</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  (() => {
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+
+    // Login Form Validation and submit handler with setTimeout delay
+    loginForm.addEventListener('submit', function(event) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      if (loginForm.checkValidity()) {
+        const loginModalInstance = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+        const loginSubmitBtn = loginForm.querySelector('button[type="submit"]');
+        loginSubmitBtn.disabled = true; // disable button during processing
+
+        setTimeout(() => {
+          alert('Login successful (demo)');
+          loginModalInstance.hide();
+          loginForm.reset();
+          loginForm.classList.remove('was-validated');
+          loginSubmitBtn.disabled = false;
+        }, 1500);
+      } else {
+        loginForm.classList.add('was-validated');
+      }
+    });
+
+    // Register Form Validation including password confirmation with setTimeout delay
+    registerForm.addEventListener('submit', function(event) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      const password = document.getElementById('registerPassword').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const confirmFeedback = document.getElementById('confirmPasswordFeedback');
+
+      if (registerForm.checkValidity() === false) {
+        registerForm.classList.add('was-validated');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        confirmFeedback.textContent = 'Passwords do not match';
+        document.getElementById('confirmPassword').setCustomValidity('Passwords do not match');
+        registerForm.classList.add('was-validated');
+        return;
+      } else {
+        document.getElementById('confirmPassword').setCustomValidity('');
+        confirmFeedback.textContent = 'Please confirm your password.';
+      }
+
+      const registerModalInstance = bootstrap.Modal.getInstance(document.getElementById('registerModal'));
+      const registerSubmitBtn = registerForm.querySelector('button[type="submit"]');
+      registerSubmitBtn.disabled = true; // disable button during processing
+
+      setTimeout(() => {
+        alert('Registration successful (demo)');
+        registerModalInstance.hide();
+        registerForm.reset();
+        registerForm.classList.remove('was-validated');
+        registerSubmitBtn.disabled = false;
+      }, 1500);
+    });
+
+    // Modal toggles links
+    const loginModalEl = document.getElementById('loginModal');
+    const registerModalEl = document.getElementById('registerModal');
+
+    const openRegisterFromLogin = document.getElementById('openRegisterFromLogin');
+    const openLoginFromRegister = document.getElementById('openLoginFromRegister');
+
+    openRegisterFromLogin.addEventListener('click', () => {
+      const loginModal = bootstrap.Modal.getInstance(loginModalEl);
+      loginModal.hide();
+      const registerModal = new bootstrap.Modal(registerModalEl);
+      registerModal.show();
+    });
+
+    openLoginFromRegister.addEventListener('click', () => {
+      const registerModal = bootstrap.Modal.getInstance(registerModalEl);
+      registerModal.hide();
+      const loginModal = new bootstrap.Modal(loginModalEl);
+      loginModal.show();
+    });
+
+    // Removed any JS handling on forgot password link to allow normal navigation
+  })();
+</script>
+</body>
+</html>
